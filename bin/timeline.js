@@ -194,6 +194,7 @@ export function checkTimeline(t) {
   let prev = sha256(header);
   if (t.header_hash !== prev) return 'the header was changed';
   for (let i = 0; i < t.entries.length; i++) {
+    if (!t.entries[i] || typeof t.entries[i] !== 'object') return `entry ${i} is not an object`;
     const { hash, ...body } = t.entries[i];
     if (body.seq !== i) return `entry ${i} is out of place (entries were added, removed, or reordered)`;
     if (body.prev !== prev) return `entry ${i} doesn't follow entry ${i - 1}`;
@@ -274,12 +275,13 @@ const HELP = `promptcite timeline: put this assignment's receipts and git commit
 
 USAGE
   promptcite timeline [--receipt <file>]... [--since <date>] [--with-ledger] [--yes]
-  promptcite timeline verify <file.json>
+  promptcite timeline verify <file.json> [--json]
 
   --receipt <file>   a receipt to include (repeatable). Default: ai-receipt*.json here
   --since <date>     only commits and ledger notes from this date on (YYYY-MM-DD)
   --with-ledger      also include your local ledger notes. You see them first
   --yes              include them without asking (for scripts)
+  --json             print the verification result as JSON (verify only)
 
 Writes promptcite-timeline.json and .md here, never over an existing file.
 It's evidence of process, not a verdict. See ADR 0015.
@@ -308,6 +310,7 @@ export async function runTimeline(argv, io = {}) {
         since: { type: 'string' },
         'with-ledger': { type: 'boolean' },
         yes: { type: 'boolean' },
+        json: { type: 'boolean' },
         help: { type: 'boolean', short: 'h' },
       },
     });
@@ -323,15 +326,21 @@ export async function runTimeline(argv, io = {}) {
     const target = String(positionals[1]);
     let t;
     try { t = JSON.parse(readFileSync(resolve(cwd, target), 'utf8')); } catch (/** @type {any} */ e) {
-      err(`error: can't read ${target}: ${e.message}`);
+      if (values.json) log(JSON.stringify({ file: target, intact: false, head: null, problem: e.message }));
+      else err(`error: can't read ${target}: ${e.message}`);
       return 1;
     }
     const broken = checkTimeline(t);
+    if (values.json) {
+      log(JSON.stringify({ file: target, intact: broken === null, head: typeof t?.head === 'string' ? t.head : null, problem: broken }));
+      return broken ? 1 : 0;
+    }
     if (broken) { log(`BROKEN  ${target}: ${broken}`); return 1; }
     log(`INTACT  ${target} (head ${String(t.head).slice(0, 12)}…, the chain holds; compare the head with any you were given earlier)`);
     return 0;
   }
   if (positionals.length) { err(`error: unknown timeline command "${positionals[0]}". Expected verify, or nothing.`); return 1; }
+  if (values.json) { err('error: --json is only available for timeline verify'); return 1; }
   if (values.since && !/^\d{4}-\d{2}-\d{2}$/.test(values.since)) { err('error: --since takes a date like 2026-11-01'); return 1; }
 
   const files = values.receipt?.length ? values.receipt.map((f) => resolve(cwd, f)) : findReceipts(cwd);

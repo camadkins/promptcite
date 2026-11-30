@@ -244,6 +244,7 @@ promptcite timeline                       # writes promptcite-timeline.json and 
 promptcite timeline --since 2026-11-01    # only commits from this date on
 promptcite timeline --with-ledger         # add your ledger notes, shown to you first
 promptcite timeline verify promptcite-timeline.json
+promptcite timeline verify promptcite-timeline.json --json
 ```
 
 Each entry is hash-chained to the one before, so an edit shows. It's evidence
