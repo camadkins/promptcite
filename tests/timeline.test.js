@@ -48,6 +48,24 @@ async function run(dir, argv = [], io = {}) {
   return { code, out: out.join('\n') };
 }
 
+test('verify --json reports the full head and any chain failure', async () => {
+  await withAssignment(async (dir) => {
+    const file = 'promptcite-timeline.json';
+    await run(dir);
+    const timeline = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+    const verify = () => run(dir, ['verify', file, '--json']);
+    const intact = await verify();
+    assert.equal(intact.code, 0);
+    assert.deepEqual(JSON.parse(intact.out), { file, intact: true, head: timeline.head, problem: null });
+
+    timeline.entries[0] = null;
+    writeFileSync(join(dir, file), JSON.stringify(timeline));
+    const broken = await verify();
+    assert.equal(broken.code, 1);
+    assert.deepEqual(JSON.parse(broken.out), { file, intact: false, head: timeline.head, problem: 'entry 0 is not an object' });
+  });
+});
+
 /** @param {string} dir @param {string} [name] */
 const readTimeline = (dir, name = 'promptcite-timeline.json') => JSON.parse(readFileSync(join(dir, name), 'utf8'));
 
