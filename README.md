@@ -217,7 +217,9 @@ change it. If you run a modified version as a service, share your changes.
 - License: [LICENSE](./LICENSE) (AGPL v3 verbatim)
 - Plain-language summary: [NOTICE.md](./NOTICE.md)
 
-Ideas, issues, and PRs are all welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+Ideas, issues, and PRs are all welcome, especially from students who use
+PromptCite. It's a good place for a first open source PR. See
+[CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Docs
 

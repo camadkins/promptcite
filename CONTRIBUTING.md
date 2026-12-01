@@ -4,6 +4,29 @@ Thanks for showing up. Ideas are as welcome as code. If you have a
 thought about how PromptCite should work, open an issue and say it, even
 if you don't plan to build it.
 
+## Students, this is for you too
+
+PromptCite is made for students, and we want the students who use it to help
+build it. If it's your first open source PR, this is a good place to start.
+Pick a [good first issue](https://github.com/camadkins/promptcite/labels/good%20first%20issue),
+comment to claim it, and ask questions in the issue if you get stuck.
+Examples, docs, translations, and telling us what didn't work in your class
+all count.
+
+## Using AI
+
+AI tools are okay here. We want people behind the contributions, so use AI to
+help you, not to do the whole thing for you.
+
+- **If you used AI, we'd prefer you say so.** Name the tool and what you used
+  it for. One line is enough, like "Used Codex to draft the tests, then
+  checked and edited them." Put it in the PR description, not in a commit
+  trailer.
+- **Know your change.** Read it, test it, and be ready to explain it in
+  review. You're responsible for it, whatever tool you used.
+- **We take your word for it.** We don't run AI detectors on contributions,
+  and saying you used AI won't count against you.
+
 ## Before you PR
 
 1. Open an issue first for substantive changes. The receipt rule
