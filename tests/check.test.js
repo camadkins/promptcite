@@ -7,9 +7,10 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, symlinkSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { scan, pendingLines, walk, markedFiles, markersIn } from '../bin/check.js';
 
-const CHECK = new URL('../bin/check.js', import.meta.url).pathname;
+const CHECK = fileURLToPath(new URL('../bin/check.js', import.meta.url));
 
 // Built from parts on purpose: a fixture holding the whole marker on one line
 // is a marker, and promptcite-check would flag this file when run on the repo.
@@ -378,6 +379,32 @@ test('a file given where a directory belongs is user error', () => {
 
 /** Any-state marker, built from parts for the same reason as MARKER above. */
 const MARK = (/** @type {string} */ state, /** @type {string} */ date, /** @type {string} */ model, /** @type {string} */ id) => `@ai-${state} ${date}${model ? ` ${model}` : ''} via ${'Prompt'}Cite (pc:${id})`;
+
+test('LF and CRLF report the same pending and verified marker locations', () => {
+  const { cwd, cleanup } = sandbox();
+  try {
+    const lines = [
+      'def f():',
+      `    # ${MARKER()}`,
+      '    return 1',
+      `# ${MARK('verified', '2026-11-03', 'Claude Opus 5', 'b7c33')}: traced by hand`,
+      '',
+    ];
+    for (const ending of ['\n', '\r\n']) {
+      writeFileSync(join(cwd, 'sort.py'), lines.join(ending));
+      const pending = runCheck(cwd);
+      assert.equal(pending.code, 1);
+      assert.deepEqual(pending.out.trim().split(/\r?\n/).filter((line) => line.startsWith('sort.py:')), ['sort.py:2']);
+      const listed = runCheck(cwd, ['--files', '--json']);
+      assert.equal(listed.code, 0);
+      const files = JSON.parse(listed.out);
+      assert.deepEqual(files.map((f) => f.file), ['sort.py']);
+      assert.deepEqual(files[0].markers.map((m) => [m.line, m.state]), [[2, 'unverified'], [4, 'verified']]);
+    }
+  } finally {
+    cleanup();
+  }
+});
 
 /** A fixture repo: two marked files, a disputed one, a string, a dependency. */
 function fixtureRepo() {
