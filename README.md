@@ -57,7 +57,7 @@ Jules), plus any other `AGENTS.md`-aware agent, and anything else through
 After AI-assisted work, a student runs `/receipt`, answers a few short
 questions, and gets three things to hand in:
 
-- A **citation** in MLA, APA, Chicago, IEEE, or Harvard.
+- A **citation** in MLA, APA, Chicago, IEEE, Harvard, or Vancouver.
 - A plain-language **disclosure paragraph** for the paper's header.
 - A **JSON receipt** an instructor can check hasn't been edited.
 
@@ -154,7 +154,7 @@ Are you disclosing AI use from this current session, or previous?
 A few quick details, answer all:
   1. course, instructor, assignment title
   2. your name or ID for this receipt
-  3. citation style (MLA / APA / Chicago / IEEE / Harvard)
+  3. citation style (MLA / APA / Chicago / IEEE / Harvard / Vancouver)
 > ENGL 251, Dr. Martinez, Policy Analysis Essay, C. Hawkins, MLA
 
 What did you use the AI for?

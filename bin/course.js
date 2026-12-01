@@ -32,7 +32,7 @@ import { CATEGORIES, checkAiLevel } from './level.js';
 /** Use categories, matching src/schema.yaml. Defined in bin/level.js. */
 export { CATEGORIES };
 export const PROFILES = ['code', 'essay', 'lab-report', 'math-proof', 'studio'];
-export const CITATION_STYLES = ['MLA', 'APA', 'Chicago', 'IEEE', 'Harvard'];
+export const CITATION_STYLES = ['MLA', 'APA', 'Chicago', 'IEEE', 'Harvard', 'Vancouver'];
 export const APPENDICES = ['share_link_or_excerpt', 'full_transcript', 'diff_or_test_log'];
 
 /**

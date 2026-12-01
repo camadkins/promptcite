@@ -235,8 +235,7 @@ How each key steers the interview:
   treatment as one over an AI level: a warning before output (Step 4b), and
   the receipt is written anyway.
 - **`required_citation_style`** — use this style and skip the Step 1
-  citation-style question. (You still generate all five `citation_*`
-  outputs; this only sets which one is highlighted.)
+  citation-style question. (You still generate all six per-session citations; this only sets which one is highlighted.)
 - **`require_source_verification`** — for any listed category, treat
   `source_verification` as required (ask it even where it would normally
   be optional or null).
@@ -1068,7 +1067,7 @@ Ask the student, in **one packed turn** (numbered list), to answer all at once:
 > 4. Your name or institutional ID for this receipt (first initial +
 >    last name, full name, or student ID — whatever your instructor
 >    expects)
-> 5. Citation style: MLA / APA / Chicago / IEEE / Harvard? (default: MLA)
+> 5. Citation style: MLA / APA / Chicago / IEEE / Harvard / Vancouver? (default: MLA)
 
 **If Branch B (previous session / different tool):**
 > A few quick details — answer all at once:
@@ -1076,7 +1075,7 @@ Ask the student, in **one packed turn** (numbered list), to answer all at once:
 > 2. Instructor name (e.g. "Dr. Martinez")
 > 3. Assignment title (e.g. "Policy Analysis Essay")
 > 4. Your name or institutional ID for this receipt
-> 5. Citation style: MLA / APA / Chicago / IEEE / Harvard? (default: MLA)
+> 5. Citation style: MLA / APA / Chicago / IEEE / Harvard / Vancouver? (default: MLA)
 > 6. Which AI tool did you use? (ChatGPT / Claude / Gemini / Copilot / Cursor / Codex / other)
 > 7. Which model? (e.g. "GPT-4o", "Claude Sonnet 4.6" — best guess is fine)
 > 8. Date of use (default today)
@@ -1334,8 +1333,8 @@ official authority for AI content; their templates below are **common
 conventions, not audited** against a publisher's guidance, and an
 instructor's own house rules win.
 
-Always generate the three core styles (MLA, APA, Chicago) plus IEEE and
-Harvard, and store all five under that session's `citations` object — the
+Always generate the three core styles (MLA, APA, Chicago) plus IEEE, Harvard and
+Vancouver, and store all six under that session's `citations` object — the
 student selected one for display, but instructors who want a different
 style can use the stored alternate without re-running.
 
@@ -1487,6 +1486,20 @@ qualifier, then an availability/access note when a share link exists:
 Example:
 ```
 OpenAI (2026) ChatGPT (GPT-4o) [Large language model].
+```
+
+**Vancouver** — use a numbered reference for the interaction, adapting the
+[NLM format for Internet sources](https://www.nlm.nih.gov/bsd/uniform_requirements.html).
+Use the date the student interacted with the tool. Include the session link
+only when the receipt has one.
+
+```
+1. <Publisher>. <Tool> (<Model>): <prompt summary> [Internet]. [cited <YYYY Mon D>]. <If share_link: "Available from: <share_link>">
+```
+
+Example:
+```
+1. OpenAI. ChatGPT (GPT-4o): counterarguments to carbon tax [Internet]. [cited 2026 May 14].
 ```
 
 #### 5b — Disclosure paragraph (built from the disclosure strings)
@@ -1741,7 +1754,8 @@ Generate the JSON object matching `src/schema.yaml`. Required fields:
         "apa": "...",
         "chicago": "...",
         "ieee": "...",
-        "harvard": "..."
+        "harvard": "...",
+        "vancouver": "..."
       },
       "verification": {
         "attested": <true|false>,
@@ -1879,7 +1893,7 @@ one that needed it:
 }
 ```
 
-Include all five citation styles on every session even though the
+Include all six citation styles on every session even though the
 student selected one — instructors who want a different style can use
 the alternate without asking for a re-run. The `disclosure_statement`
 is the single paragraph from 5b covering every session.
