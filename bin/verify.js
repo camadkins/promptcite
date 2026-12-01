@@ -223,7 +223,7 @@ function validateSession(u, path, str, errs, sessionScopedProvenance) {
       str(`${path}.citations.mla`, cites.mla);
       str(`${path}.citations.apa`, cites.apa);
       str(`${path}.citations.chicago`, cites.chicago);
-      for (const opt of ['ieee', 'harvard']) {
+      for (const opt of ['ieee', 'harvard', 'vancouver']) {
         if (cites[opt] !== undefined && (typeof cites[opt] !== 'string' || cites[opt].length === 0)) {
           errs.push(`${path}.citations.${opt}, when present, must be a non-empty string`);
         }

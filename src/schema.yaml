@@ -332,7 +332,7 @@ fields:
           submission. A three-session receipt carries three citations per
           style.
 
-          All five styles are generated regardless of which the student
+          All six styles are generated regardless of which the student
           selected, so an instructor can use an alternate without asking
           the student to re-run anything. Templates in receipt.md Step 5a.
         fields:
@@ -356,6 +356,10 @@ fields:
             type: string
             required: false
             description: Harvard author-date citation string, common convention (no single authority). Optional.
+          vancouver:
+            type: string
+            required: false
+            description: Numbered Vancouver-style citation for the session. Optional.
       appendix:
         type: object
         required: false
@@ -581,7 +585,7 @@ validation:
   - rule: citations_complete
     message: |
       every ai_use[] entry must carry citations.mla, citations.apa, and
-      citations.chicago. citations.ieee and citations.harvard are optional.
+      citations.chicago. citations.ieee, citations.harvard and citations.vancouver are optional.
   - rule: verification_shape
     message: |
       when ai_use[].verification is present it must carry a boolean

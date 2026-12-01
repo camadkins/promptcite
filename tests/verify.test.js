@@ -271,10 +271,11 @@ test('2.0 requires the three core citations per session', () => {
   assert.match(errs, /ai_use\[0\]\.citations\.chicago/);
 });
 
-test('2.0 accepts optional ieee and harvard citations, rejects empty ones', () => {
-  assert.deepEqual(validateSchema(v2([session({ citations: { mla: 'm', apa: 'a', chicago: 'c', ieee: 'i', harvard: 'h' } })])), []);
-  const errs = validateSchema(v2([session({ citations: { mla: 'm', apa: 'a', chicago: 'c', ieee: '' } })])).join('\n');
+test('2.0 accepts optional citations, rejects empty ones', () => {
+  assert.deepEqual(validateSchema(v2([session({ citations: { mla: 'm', apa: 'a', chicago: 'c', ieee: 'i', harvard: 'h', vancouver: 'v' } })])), []);
+  const errs = validateSchema(v2([session({ citations: { mla: 'm', apa: 'a', chicago: 'c', ieee: '', vancouver: '' } })])).join('\n');
   assert.match(errs, /citations\.ieee, when present/);
+  assert.match(errs, /citations\.vancouver, when present/);
 });
 
 test('2.0 does not require the 1.x top-level metadata_source', () => {
