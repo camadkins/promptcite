@@ -4,6 +4,25 @@ All notable changes to this project documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0](https://github.com/camadkins/promptcite/compare/v2.1.0...v2.2.0) (2026-12-01)
+
+
+### Added
+
+* add JSON output to --list ([#59](https://github.com/camadkins/promptcite/issues/59)) ([8e7e0f5](https://github.com/camadkins/promptcite/commit/8e7e0f502609da43b27e7f481f2f7c0a217573f0))
+* add JSON output to timeline verify ([#52](https://github.com/camadkins/promptcite/issues/52)) ([b6e248a](https://github.com/camadkins/promptcite/commit/b6e248afe51918691f673f0a81dad0f2f0c2ac98))
+* add Vancouver citation style ([#60](https://github.com/camadkins/promptcite/issues/60)) ([6c0d1c2](https://github.com/camadkins/promptcite/commit/6c0d1c266ead376626ed06b161aca645609edd27))
+
+
+### Fixed
+
+* bump receipt schema to 2.3 for Vancouver ([#61](https://github.com/camadkins/promptcite/issues/61)) ([2ccb30f](https://github.com/camadkins/promptcite/commit/2ccb30f82e70b90248032c99b4ac08b1199a11e8))
+
+
+### Docs
+
+* invite students and add AI use guidelines ([#62](https://github.com/camadkins/promptcite/issues/62)) ([1e31891](https://github.com/camadkins/promptcite/commit/1e31891e5ef9127a9a81ea4921bc54bec598c195))
+
 ## [2.1.0](https://github.com/camadkins/promptcite/compare/v2.0.0...v2.1.0) (2026-11-09)
 
 
