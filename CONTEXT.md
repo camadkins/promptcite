@@ -28,7 +28,7 @@ is responsible for accuracy; the reader evaluates plausibility.
 - **Disclosure paragraph** — the plain-language, paste-into-your-paper
   prose summary of the AI use. Category-specific templates in the rule.
 - **Citation** — a formatted reference string for the AI use, in MLA / APA
-  / Chicago / IEEE / Harvard. All are generated; the chosen style is shown.
+  / Chicago / IEEE / Harvard / Vancouver. All are generated; the chosen style is shown.
 - **`use_category`** — the single closed-set value for *how* the AI was
   used: `brainstorm`, `outline`, `draft`, `edit`, `debug`, `explain`,
   `search`. Drives the interview branch and the disclosure template.

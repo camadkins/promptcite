@@ -12,7 +12,7 @@ will hand you, alongside their paper or code:
 1. **A disclosure paragraph** pasted into the submission's header or
    acknowledgments (~2–4 sentences)
 2. **A formatted citation** in the assignment's required style
-   (MLA / APA / Chicago / IEEE / Harvard)
+   (MLA / APA / Chicago / IEEE / Harvard / Vancouver)
 3. **A JSON receipt** as an attachment or pasted appendix
 
 Sometimes also a one-line **short statement** (for an LMS comment box) or a
@@ -45,7 +45,7 @@ Required structure:
 
 ```json
 {
-  "schema_version": "2.2",
+  "schema_version": "2.3",
   "generated_at": "2026-05-27T14:30:00Z",
   "content_hash": "<sha256 of the receipt fields, or null>",
   "submission_hash": "<sha256 of the submitted file, or null>",
@@ -64,7 +64,8 @@ Required structure:
       "extent": { "ai_share": "none|small|part|most",
                   "student_change": "kept|edited|reworked" },
       "citations": { "mla": "...", "apa": "...", "chicago": "...",
-                     "ieee": "...", "harvard": "..." },
+                     "ieee": "...", "harvard": "...",
+                     "vancouver": "..." },
       "verification": { "attested": true, "statement": "...",
                         "methods": ["read_through", "ran_tests"] }
     }

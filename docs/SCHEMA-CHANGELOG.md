@@ -169,3 +169,16 @@ the ledger and confirmed by the student. Nothing in it is counted. See ADR
 0017.
 
 **Field mapping from 2.1:** none. No field was renamed, removed, or re-typed.
+
+## 2.3
+
+**Additive. Every 2.2 receipt is a valid 2.3 receipt and needs no migration.**
+
+Added one optional per-session field, `ai_use[].citations.vancouver`, next to
+`ieee` and `harvard`. The template is adapted from NLM's sample references
+for Internet sources, which don't cover AI tools.
+
+**Validation.** When `vancouver` is present, it must be a non-empty string.
+Receipts without it are still valid.
+
+**Field mapping from 2.2:** none. No field was renamed, removed, or re-typed.

@@ -860,11 +860,12 @@ receipt, not making one. Do not interview.
    and stop.
 2. **Schema check** — read `schema_version` first and check the matching shape;
    the two differ and both are valid.
-   - **2.0, 2.1, and 2.2** — same core shape. 2.1 adds an optional per-session
+   - **2.0 through 2.3** — same core shape. 2.1 adds an optional per-session
      `verification`. 2.2 adds optional `stage`, `extent`, `verification.methods`,
      and `sources` per session, `outputs.short_statement` and
      `outputs.journal_statement`, and top-level `reflection` and `code_files`.
-     Validate all three against this list:
+     2.3 adds optional `citations.vancouver` per session.
+     Validate all four against this list:
      `schema_version`, `generated_at`, `student`,
      `assignment.{course,instructor,title}`, `ai_use` as a **non-empty array**
      where each entry has `tool`, `model`, `date`, a valid `metadata_source`, a
@@ -1009,11 +1010,11 @@ State what the file already holds and offer the choice in one turn:
   Step 6). The existing file is not touched.
 
 **Upgrading an older receipt.** If the existing file has `schema_version` `1.x`,
-adding a session upgrades it to `2.2` in place. The mapping is mechanical and
+adding a session upgrades it to `2.3` in place. The mapping is mechanical and
 lossless — `ai_use` becomes `ai_use[0]`, top-level `metadata_source` moves onto
 that session, `outputs.citation_*` become `ai_use[0].citations.*` with the prefix
 dropped, and a top-level `appendix` moves onto the session. Say so in one line:
-*"Upgraded the receipt to schema 2.2 so it can hold both sessions."* Never
+*"Upgraded the receipt to schema 2.3 so it can hold both sessions."* Never
 discard a field you don't recognize — carry it through.
 
 **If the assignment does not match**, this is a different piece of work. Leave the
@@ -1328,8 +1329,9 @@ guidance (13 August 2025)**; **APA 7th edition, per the APA Style blog's
 generative-AI reference formats (September 2025)**; and **Chicago Manual of
 Style 18th edition (2024), §14.112**. IEEE and Harvard have no single
 official authority for AI content; their templates below are **common
-conventions, not audited** against a publisher's guidance, and an
-instructor's own house rules win.
+conventions, not audited** against a publisher's guidance. Vancouver is
+**adapted** from NLM's sample references for Internet sources, which don't
+cover AI tools. An instructor's own house rules win.
 
 Always generate the three core styles (MLA, APA, Chicago) plus IEEE, Harvard and
 Vancouver, and store all six under that session's `citations` object — the
@@ -1486,10 +1488,13 @@ Example:
 OpenAI (2026) ChatGPT (GPT-4o) [Large language model].
 ```
 
-**Vancouver** — use a numbered reference for the interaction, adapting the
+**Vancouver** (adapted, not an official AI format) — use a numbered reference
+for the interaction, adapting the
 [NLM format for Internet sources](https://www.nlm.nih.gov/bsd/uniform_requirements.html).
-Use the date the student interacted with the tool. Include the session link
-only when the receipt has one.
+Journals that follow ICMJE don't accept AI output as a primary source, so this
+citation discloses the AI use and doesn't replace citing real sources. Use the
+date the student interacted with the tool. Include the session link only when
+the receipt has one.
 
 ```
 1. <Publisher>. <Tool> (<Model>): <prompt summary> [Internet]. [cited <YYYY Mon D>]. <If share_link: "Available from: <share_link>">
@@ -1671,7 +1676,7 @@ Generate the JSON object matching `src/schema.yaml`. Required fields:
 
 ```json
 {
-  "schema_version": "2.2",
+  "schema_version": "2.3",
   "generated_at": "<ISO 8601 timestamp — when this file was last written>",
   "content_hash": "<sha256 of canonical other-fields, or null>",
   "submission_hash": "<sha256 of the submitted file's bytes, or null>",
@@ -1767,7 +1772,7 @@ agree with it.
 is present only when the student picked it in Step 3. The template above shows
 every field; leave out what the student skipped, and leave out
 `student_change` when `ai_share` is `none`. When you add a session to an older
-2.x receipt, write `"schema_version": "2.2"`: the change is additive, so the
+2.x receipt, write `"schema_version": "2.3"`: the change is additive, so the
 earlier sessions stay valid exactly as they are and are not re-asked.
 
 Three things moved in schema 2.0 and are easy to get wrong from memory:
