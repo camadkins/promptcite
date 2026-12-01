@@ -15,8 +15,19 @@ import { canonicalize, computeHash, validateSchema, advisoryNotes, formatReport 
 import { buildTimeline, checkTimeline, renderMarkdown } from '../bin/timeline.js';
 import { markersIn, pendingLines } from '../bin/check.js';
 import { parseLocale } from '../bin/rule.js';
+import { validateCourse, validatePolicy } from '../bin/course.js';
 
 const example = JSON.parse(readFileSync(new URL('../examples/draft-receipt.json', import.meta.url), 'utf8'));
+
+for (const validate of [validateCourse, validatePolicy]) {
+  test(`${validate.name} returns error and warning arrays for any JSON value`, () => {
+    fc.assert(fc.property(fc.jsonValue(), (value) => {
+      const { errors, warnings } = validate(value);
+      assert.ok(Array.isArray(errors));
+      assert.ok(Array.isArray(warnings));
+    }));
+  });
+}
 
 /** Rebuild an object with its keys in a shuffled order, all the way down. */
 function shuffleKeys(/** @type {unknown} */ value, /** @type {() => number} */ rand) {
