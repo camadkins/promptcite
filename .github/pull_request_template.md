@@ -12,6 +12,10 @@
 
 <!-- How you verified. "ran the unit tests, manual smoke on X" is fine. -->
 
+## AI use
+
+<!-- Preferred if you used AI: the tool and what you used it for, in one line. -->
+
 ## Breaking changes
 
 <!-- "None" if none. Otherwise note the user-facing impact. -->
