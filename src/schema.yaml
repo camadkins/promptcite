@@ -12,7 +12,7 @@
 # change. Universities relying on the receipt format need a stable contract.
 # Migration strategy required before institutional adoption.
 
-schema_version: "2.2"
+schema_version: "2.3"
 
 # ---------------------------------------------------------------------------
 # Top-level shape
@@ -23,7 +23,7 @@ fields:
     type: string
     required: true
     description: |
-      Version of this schema the receipt conforms to. Currently "2.2".
+      Version of this schema the receipt conforms to. Currently "2.3".
       Receipts produced by older clients tagged with their schema_version
       at generation time; consumers MUST check this before parsing —
       1.x and 2.0 differ in the shape of `ai_use` (object vs array).
@@ -33,6 +33,8 @@ fields:
       `verification.methods`, and `sources`, and optional `outputs.short_statement` and
       `outputs.journal_statement`, and optional top-level `reflection` and
       `code_files`; every 2.1 receipt is a valid 2.2 receipt.
+      2.3 adds an optional per-session `citations.vancouver`; every 2.2
+      receipt is a valid 2.3 receipt.
       See docs/SCHEMA-CHANGELOG.md for the version history.
     pattern: '^\d+\.\d+$'
 
@@ -359,7 +361,7 @@ fields:
           vancouver:
             type: string
             required: false
-            description: Numbered Vancouver-style citation for the session. Optional.
+            description: Vancouver citation string, adapted from NLM's Internet samples, not an official AI format. Added in 2.3. Optional.
       appendix:
         type: object
         required: false
@@ -681,6 +683,8 @@ migration:
           outputs.journal_statement, a top-level reflection, and a
           top-level code_files table. No field removed or re-typed; every
           2.1 receipt is a valid 2.2 receipt. See ADR 0012.
+    2.3 — additive: optional per-session ai_use[].citations.vancouver. No
+          field removed or re-typed; every 2.2 receipt is a valid 2.3 receipt.
     Canonical version history: docs/SCHEMA-CHANGELOG.md.
   upgrade_1x_to_2_0: |
     Mechanical, lossless, and performed in place by `/receipt` the first

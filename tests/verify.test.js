@@ -707,7 +707,25 @@ test('the 2.2 vocabularies match src/schema.yaml', async () => {
   assert.deepEqual(enumOf('ai_share'), AI_SHARES);
   assert.deepEqual(enumOf('student_change'), STUDENT_CHANGES);
   assert.deepEqual(enumOf('methods'), CHECK_METHODS);
-  assert.match(yaml, /^schema_version: "2\.2"$/m);
+  assert.match(yaml, /^schema_version: "2\.3"$/m);
+});
+
+test('the receipt rule writes and upgrades to the version in src/schema.yaml', async () => {
+  const { readFileSync } = await import('node:fs');
+  const yaml = readFileSync(new URL('../src/schema.yaml', import.meta.url), 'utf8');
+  const rule = readFileSync(new URL('../src/rules/receipt.md', import.meta.url), 'utf8');
+  const current = yaml.match(/^schema_version: "(\d+\.\d+)"$/m)?.[1];
+  assert.ok(current);
+  const written = [...rule.matchAll(/"schema_version": "(\d+\.\d+)"/g)].map((m) => m[1]);
+  assert.deepEqual(written, [current, current]);
+  assert.ok(rule.includes(`upgrades it to \`${current}\` in place`));
+  assert.ok(rule.includes(`Upgraded the receipt to schema ${current} so`));
+});
+
+test('vancouver is optional in a 2.3 receipt', () => {
+  const r = (/** @type {any} */ s) => ({ ...v2([s]), schema_version: '2.3' });
+  assert.deepEqual(validateSchema(r(session())), []);
+  assert.deepEqual(validateSchema(r(session({ citations: { mla: 'm', apa: 'a', chicago: 'c', vancouver: 'v' } }))), []);
 });
 
 test('a 2.2 session with stage, extent and methods validates', () => {
