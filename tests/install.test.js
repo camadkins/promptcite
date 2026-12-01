@@ -47,6 +47,24 @@ function inTempDir(fn) {
   }
 }
 
+test('--list --json reports the same agents and detection state as the table', () => {
+  inTempDir((dir) => {
+    const table = run(['--list'], dir);
+    const json = run(['--list', '--json'], dir);
+    assert.equal(table.code, 0);
+    assert.equal(json.code, 0, json.out);
+    const agents = JSON.parse(json.out);
+    assert.ok(agents.some(({ id }) => id === 'claude'));
+    const rows = table.out.split('\n').filter((line) => /^\| [\w-]+\s*\|.*\| (yes|no)/.test(line));
+    const expected = rows.map((row) => {
+      const [, id, name, detected, auto] = row.split('|').map((cell) => cell.trim());
+      return { id, name, detected: detected === 'yes', autoActivates: auto === 'yes' };
+    });
+    assert.deepEqual(agents, expected);
+    assert.deepEqual(readdirSync(dir), []);
+  });
+});
+
 test('--doctor runs, exits 0, and writes nothing to cwd', () => {
   inTempDir((dir) => {
     const { code, out } = run(['--doctor'], dir);

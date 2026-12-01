@@ -875,7 +875,14 @@ async function printVersion() {
   console.log(v);
 }
 
-function printList() {
+/** @param {boolean} json */
+function printList(json) {
+  const agents = providers.filter((p) => !p.entry.optIn);
+  if (json) {
+    console.log(JSON.stringify(agents.map(({ id, name, detect, autoActivates }) =>
+      ({ id, name, detected: detect(), autoActivates }))));
+    return;
+  }
   console.log('PromptCite — supported agents');
   console.log('');
   console.log('| id        | name                | detected | auto-activates |');
@@ -883,7 +890,6 @@ function printList() {
   // optIn entries are add-ons, not agents — listed separately below so the
   // agent count stays meaningful and nobody mistakes them for something --all
   // would install.
-  const agents = providers.filter((p) => !p.entry.optIn);
   const addOns = providers.filter((p) => p.entry.optIn);
 
   for (const p of agents) {
@@ -1424,6 +1430,7 @@ OPTIONS
   -h, --help                 Show this help and exit
   -v, --version              Print version and exit
       --list                 List supported agents and detection state
+      --json                 With --list, print the agent list as a JSON array
       --doctor               Diagnose install: detection + rule-file drift; writes nothing
       --print-rule, --manual Print the /receipt rule to stdout (universal install
                              for any agent not in --list); writes nothing
@@ -1474,6 +1481,7 @@ function parseCli(argv) {
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
       list: { type: 'boolean' },
+      json: { type: 'boolean' },
       doctor: { type: 'boolean' },
       'print-rule': { type: 'boolean' },
       manual: { type: 'boolean' },
@@ -1498,6 +1506,7 @@ function parseCli(argv) {
 
   // Bare words are the primary form and --flags are aliases, matching how
   // /receipt already takes its modes.
+  if (values.json && !values.list) throw new UserError('--json requires --list');
   const command = positionals[0] ?? null;
   if (command !== null && !['on', 'off', 'status', 'course', 'policy'].includes(command)) {
     throw new UserError(`unknown command "${command}". Expected on, off, status, course, policy, timeline, or help.`);
@@ -1526,6 +1535,7 @@ function parseCli(argv) {
     help: values.help === true,
     version: values.version === true,
     list: values.list === true,
+    json: values.json === true,
     doctor: values.doctor === true,
     printRule: values['print-rule'] === true || values.manual === true,
     initConfig: values['init-config'] === true,
@@ -1676,7 +1686,7 @@ async function main(argv) {
   }
 
   if (parsed.list) {
-    printList();
+    printList(parsed.json);
     return 0;
   }
 
